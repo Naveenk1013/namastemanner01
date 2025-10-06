@@ -1,0 +1,336 @@
+/* ============================================
+   Namaste Manner - Loading Screen Styles
+   Futuristic Loading Animation
+   ============================================ */
+
+/* ============================================
+   Loading Screen Container
+   ============================================ */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  pointer-events: all;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ============================================
+   Loading Content
+   ============================================ */
+.loading-content {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* ============================================
+   Loading Logo Animation
+   ============================================ */
+.loading-logo {
+  margin-bottom: 3rem;
+}
+
+.logo-circle {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 2rem;
+  position: relative;
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg);}
+  to { transform: rotate(360deg);}
+}
+
+.logo-circle::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #6366f1;
+  border-right-color: #ec4899;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+.logo-circle::after {
+  content: '';
+  position: absolute;
+  top: 5px; left: 5px; right: 5px; bottom: 5px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-left-color: #10b981;
+  border-bottom-color: #06b6d4;
+  animation: spin 2s linear infinite reverse;
+}
+
+.logo-inner {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 0 20px rgba(99, 102, 241, 0.6),
+    0 0 40px rgba(99, 102, 241, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 
+      0 0 20px rgba(99, 102, 241, 0.6),
+      0 0 40px rgba(99, 102, 241, 0.4),
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 
+      0 0 30px rgba(99, 102, 241, 0.8),
+      0 0 60px rgba(99, 102, 241, 0.6),
+      inset 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+}
+
+.logo-inner::before {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: orbit 3s linear infinite;
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(25px);}
+  100% { transform: rotate(360deg) translateX(25px);}
+}
+
+/* ============================================
+   Loading Text
+   ============================================ */
+.loading-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  letter-spacing: 2px;
+  animation: textGlow 2s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.5)); }
+  50% { filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.8)); }
+}
+
+/* ============================================
+   Loading Bar
+   ============================================ */
+.loading-bar {
+  width: 300px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin: 2rem auto 1rem;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.loading-progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1 0%, #ec4899 50%, #10b981 100%);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+  animation: shimmer 2s linear infinite;
+  box-shadow: 
+    0 0 10px rgba(99, 102, 241, 0.6),
+    0 0 20px rgba(236, 72, 153, 0.4);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0;}
+  100% { background-position: 200% 0;}
+}
+
+.loading-progress::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 20px; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6));
+  filter: blur(5px);
+}
+
+/* ============================================
+   Loading Percentage
+   ============================================ */
+.loading-percentage {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   Loading Particles Background
+   ============================================ */
+.loading-particles {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: rgba(99, 102, 241, 0.6);
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+
+.particle:nth-child(3n) {
+  background: rgba(236, 72, 153, 0.6);
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.8);
+}
+.particle:nth-child(3n+1) {
+  background: rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+}
+.particle:nth-child(3n+2) {
+  background: rgba(6, 182, 212, 0.6);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+}
+
+/* ============================================
+   Additional Loading Effects
+   ============================================ */
+.loading-logo::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px; height: 120px;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  border-radius: 50%;
+  animation: ripple 2s ease-out infinite;
+}
+
+@keyframes ripple {
+  0% { width: 120px; height: 120px; opacity: 1;}
+  100% { width: 200px; height: 200px; opacity: 0;}
+}
+
+.loading-logo::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px; height: 120px;
+  border: 2px solid rgba(236, 72, 153, 0.3);
+  border-radius: 50%;
+  animation: ripple 2s ease-out 1s infinite;
+}
+
+/* ============================================
+   Loading Messages (Optional)
+   ============================================ */
+.loading-message {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  color: #94a3b8;
+  text-align: center;
+  animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.5;}
+  50% { opacity: 1;}
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+  .logo-circle { width: 100px; height: 100px;}
+  .logo-inner { width: 50px; height: 50px;}
+  .loading-text { font-size: 1.5rem;}
+  .loading-bar { width: 250px;}
+  .loading-percentage { font-size: 1rem;}
+}
+
+@media (max-width: 480px) {
+  .logo-circle { width: 80px; height: 80px;}
+  .logo-inner { width: 40px; height: 40px;}
+  .loading-text { font-size: 1.25rem;}
+  .loading-bar { width: 200px; height: 4px;}
+  .loading-percentage { font-size: 0.95rem;}
+}
+
+/* ============================================
+   Main Content Hidden State (for fade-in)
+   ============================================ */
+.main-content {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.main-content.loaded {
+  opacity: 1;
+}
+
+/* ============================================
+   End of Loading Screen Styles
+   ============================================ */
